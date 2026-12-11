@@ -17,6 +17,11 @@ return {
                         globalDictionaries = { { "~/.vim/skk/SKK-JISYO.L", "" } },
                         userDictionary = "~/.vim/skk/skk-jisyo.utf8",
                     })
+                    vim.fn["skkeleton#register_kanatable"]("rom", {
+                        ["["] = "katakana",
+                        q = { "ん" },
+                        ["x["] = { "「" },
+                    })
                     vim.fn["skkeleton#register_keymap"]("input", "<C-q>", "katakana")
                     vim.fn["skkeleton#register_keymap"]("henkan", "<C-q>", "katakana")
                     vim.fn["skkeleton#register_keymap"]("input", "<S-q>", "hankatakana")
