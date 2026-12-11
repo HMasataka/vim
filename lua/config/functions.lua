@@ -20,8 +20,7 @@ local function ensure_git_root()
     return ""
 end
 
--- Copy current file path to clipboard
-vim.api.nvim_create_user_command("CopyPath", function()
+local function current_path()
     local path = vim.fn.expand("%:p")
     local git_root = ensure_git_root()
 
@@ -29,6 +28,18 @@ vim.api.nvim_create_user_command("CopyPath", function()
         path = path:gsub("^" .. vim.pesc(git_root) .. "/", "")
     end
 
-    vim.fn.setreg("+", path)
-    print("Copied: " .. path)
+    return path
+end
+
+local function copy_to_clipboard(text)
+    vim.fn.setreg("+", text)
+    print("Copied: " .. text)
+end
+
+vim.api.nvim_create_user_command("CopyPath", function()
+    copy_to_clipboard(current_path())
+end, { nargs = 0 })
+
+vim.api.nvim_create_user_command("CopyLocation", function()
+    copy_to_clipboard(current_path() .. ":" .. vim.fn.line("."))
 end, { nargs = 0 })
