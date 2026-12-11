@@ -21,16 +21,14 @@ local function ensure_git_root()
 end
 
 -- Copy current file path to clipboard
-vim.api.nvim_create_user_command("CPwd", function()
-    local fullpath = vim.fn.expand("%:p")
+vim.api.nvim_create_user_command("CopyPath", function()
+    local path = vim.fn.expand("%:p")
     local git_root = ensure_git_root()
 
     if git_root ~= "" then
-        local relative_path = fullpath:gsub("^" .. vim.pesc(git_root) .. "/", "")
-        vim.fn.setreg("*", relative_path)
-    else
-        vim.fn.setreg("*", fullpath)
+        path = path:gsub("^" .. vim.pesc(git_root) .. "/", "")
     end
 
-    print("Copied: " .. vim.fn.getreg("*"))
+    vim.fn.setreg("+", path)
+    print("Copied: " .. path)
 end, { nargs = 0 })
